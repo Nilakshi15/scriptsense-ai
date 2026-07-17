@@ -18,7 +18,7 @@ reminder to consult a real physician.
 | Frontend   | React (Vite), Tailwind CSS, React Router, Axios, Framer Motion, react-pdf |
 | Backend    | FastAPI (Python) |
 | OCR        | PyMuPDF (PDF text/scanned-page fallback), EasyOCR (images) |
-| AI         | Gemini 2.5 Flash |
+| AI | Google Gemini API (google-genai SDK)
 | Database   | SQLite + SQLAlchemy |
 | PDF Export | ReportLab |
 
