@@ -20,8 +20,9 @@
 ## What is this?
 
 Most people can't read their own lab reports — reference ranges and clinical shorthand aren't written for patients. ScriptSense takes a PDF or photo of a report, runs OCR, sends the text to Gemini Flash-Lite for structured analysis, and renders the **original document back with clickable, color-coded highlights** on every detected term. Click a highlight, get a short plain-language explanation. Download the whole analysis as a PDF.
+Supports PDF, JPG and PNG medical reports.
 
-It never diagnoses or prescribes — it explains.
+ScriptSense never diagnoses or prescribes—it is designed solely to explain medical reports in plain language.
 
 ---
 
@@ -100,7 +101,7 @@ A generic chatbot requires the user to copy-paste text and returns unstructured,
 - Python
 
 **AI**
-- Gemini Flash-Lite
+- Google gemini Flash-Lite
 
 **OCR**
 - PyMuPDF
