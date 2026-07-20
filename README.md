@@ -227,5 +227,3 @@ ScriptSense is scoped to explanation only, enforced at the prompt level, not jus
 ⭐ If this project is useful to you, consider starring the repo.
 
 </div>
-README.md
-Displaying README.md.None selected 
