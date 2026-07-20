@@ -28,7 +28,7 @@ It never diagnoses or prescribes — it explains.
 ## 🎬 Demo
 
 🌐 **Live Demo:** *[add deployed link]*
-🎥 **Demo Video:** *[add YouTube/Loom link]*
+🎥 **Demo Video:** *[https://drive.google.com/drive/folders/1llQPYaxqZSNVtSvMnFNfCaiaGMqH0OxE?usp=sharing]*
 
 ![ScriptSense Demo](docs/screenshots/demo.gif)
 
