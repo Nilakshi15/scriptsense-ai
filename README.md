@@ -1,13 +1,3 @@
-None selected 
-
-Skip to content
-Using Gmail with screen readers
-in:sent 
-Conversations
-2% of 15 GB used
-Terms · Privacy · Program Policies
-Last account activity: 6 hours ago
-Details
 <div align="center">
 
 # 🩺 ScriptSense
