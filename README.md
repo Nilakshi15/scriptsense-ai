@@ -1,136 +1,241 @@
-# ScriptSense — AI Health Literacy & Medical Report Translator
+None selected 
 
-ScriptSense helps people understand their medical reports. Upload a lab
-report (PDF or photo), and the app extracts the text, identifies medical
-entities (biomarkers, diseases, medicines), highlights them directly on
-your original document, and explains each one in plain language.
+Skip to content
+Using Gmail with screen readers
+in:sent 
+Conversations
+2% of 15 GB used
+Terms · Privacy · Program Policies
+Last account activity: 6 hours ago
+Details
+<div align="center">
 
-**ScriptSense is strictly educational.** It never diagnoses conditions or
-prescribes treatment — every explanation is guardrailed and ends with a
-reminder to consult a real physician.
+# 🩺 ScriptSense
+### AI Health Literacy & Medical Report Translator
+
+**Upload a lab report → get every biomarker, condition, and medicine highlighted on the original document and explained in plain language.**
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688?logo=fastapi&logoColor=white)
+![Gemini](https://img.shields.io/badge/AI-Gemini%20Flash--Lite-8E75FF?logo=googlegemini&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#license)
+
+[Demo](#-demo) · [Screenshots](#-screenshots) · [Features](#-features) · [Tech Stack](#-tech-stack) · [Quick Start](#-quick-start)
+
+</div>
 
 ---
 
-## Tech Stack
+## What is this?
 
-| Layer      | Technology |
-|------------|------------|
-| Frontend   | React (Vite), Tailwind CSS, React Router, Axios, Framer Motion, react-pdf |
-| Backend    | FastAPI (Python) |
-| OCR        | PyMuPDF (PDF text/scanned-page fallback), EasyOCR (images) |
-| AI | Google Gemini API (google-genai SDK)
-| Database   | SQLite + SQLAlchemy |
-| PDF Export | ReportLab |
+Most people can't read their own lab reports — reference ranges and clinical shorthand aren't written for patients. ScriptSense takes a PDF or photo of a report, runs OCR, sends the text to Gemini Flash-Lite for structured analysis, and renders the **original document back with clickable, color-coded highlights** on every detected term. Click a highlight, get a short plain-language explanation. Download the whole analysis as a PDF.
 
-## Project Structure
+It never diagnoses or prescribes — it explains.
+
+---
+
+## 🎬 Demo
+
+🌐 **Live Demo:** *[add deployed link]*
+🎥 **Demo Video:** *[add YouTube/Loom link]*
+
+![ScriptSense Demo](docs/screenshots/demo.gif)
+
+---
+
+## 📸 Screenshots
+
+<table>
+<tr>
+<td width="50%" align="center"><b>Landing Page</b><br/><img src="assets/landing.png" alt="Landing Page"/></td>
+<td width="50%" align="center"><b>Upload Screen</b><br/><img src="assets/upload.png" alt="Upload Screen"/></td>
+</tr>
+<tr>
+<td width="50%" align="center"><b>Interactive Report Viewer</b><br/><img src="assets/report-viewer.png" alt="Interactive Report Viewer"/></td>
+<td width="50%" align="center"><b>Explanation Drawer</b><br/><img src="assets/explanation-drawer.png" alt="Explanation Drawer"/></td>
+</tr>
+<tr>
+<td width="50%" align="center" colspan="2"><b>Generated Summary PDF</b><br/><img src="assets/summary-pdf.png" alt="Generated Summary PDF" width="50%"/></td>
+</tr>
+</table>
+
+---
+
+## 💡 Problem
+
+Lab reports are full of abbreviations and reference ranges most patients were never taught to read. This leads to either anxiety-driven, unreliable web searches, or patients simply not understanding their own health data — while doctors rarely have time to explain every value.
+
+## ✅ Solution
+
+ScriptSense OCRs the uploaded report, sends the extracted text to Gemini Flash-Lite for structured entity extraction (biomarkers, conditions, medicines), maps each entity back to its exact position on the original document, and renders it as a clickable, color-coded highlight. Selecting a highlight opens a short, plain-language explanation. The full analysis can be exported as a PDF.
+
+## 🆚 Why ScriptSense?
+
+A generic chatbot requires the user to copy-paste text and returns unstructured, inconsistent prose with no link back to the source document. ScriptSense differs in three concrete ways:
+
+- **Reads the actual file** — PDF or photo, uploaded directly, not manually transcribed
+- **Positions explanations on the document itself** — via OCR word coordinates, not just a text list
+- **Returns structured, consistent JSON** every time — parsed and stored, not re-read by a human each time
+
+---
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| On-Document Highlighting | Color-coded boxes rendered directly on the original PDF/image |
+| Severity Color Coding | 🔴 Abnormal · 🟢 Normal · 🟠 Condition · 🟣 Medicine |
+| Structured AI Explanations | What it is, why it matters, current status, general advice, when to consult a doctor — under 80 words each |
+| Dual OCR Engine | PyMuPDF for digital PDFs, EasyOCR for photos/scanned pages |
+| One-Click PDF Export | AI summary generated as a downloadable PDF via ReportLab |
+| Safety-Guardrailed AI | Prompt-level constraints prevent diagnosis or prescription |
+| Dark / Light Mode | Persisted theme preference, system-preference detection |
+
+---
+
+## 🛠 Tech Stack
+
+**Frontend**
+- React (Vite)
+- Tailwind CSS
+- Framer Motion
+- react-pdf
+- React Router, Axios
+
+**Backend**
+- FastAPI
+- Python
+
+**AI**
+- Gemini Flash-Lite
+
+**OCR**
+- PyMuPDF
+- EasyOCR
+
+**Database**
+- SQLite + SQLAlchemy
+
+**PDF**
+- ReportLab
+
+---
+
+## 🏗 Architecture
+
+```
+Upload
+  ↓
+OCR (PyMuPDF / EasyOCR)
+  ↓
+Gemini Flash-Lite (structured JSON)
+  ↓
+Entity Detection (biomarkers, conditions, medicines)
+  ↓
+Highlight Rendering (position matched to document)
+  ↓
+Explanation Drawer (on click)
+  ↓
+PDF Summary (on demand)
+```
+
+---
+
+## 📁 Project Structure
 
 ```
 scriptsense/
-├── backend/           FastAPI app, OCR, Gemini integration, PDF export
-│   └── app/
-│       ├── routers/   upload, ocr, analyze, report, download
-│       ├── services/  ocr_service, gemini_service, highlight_service, pdf_service
-│       └── ...
-└── frontend/          React + Vite + Tailwind SPA
-    └── src/
-        ├── pages/      LandingPage, UploadPage, ReportViewerPage
-        └── components/ Navbar, Hero, UploadBox, ReportViewer, ExplanationDrawer, ...
+├── backend/
+│   ├── app/
+│   │   ├── main.py            # FastAPI entry point
+│   │   ├── config.py          # Env-driven settings
+│   │   ├── database.py        # SQLAlchemy engine/session
+│   │   ├── models.py          # Report, MedicalEntity ORM models
+│   │   ├── schemas.py         # Pydantic request/response models
+│   │   ├── routers/           # upload, ocr, analyze, report, download
+│   │   ├── services/          # ocr_service, gemini_service,
+│   │   │                      # highlight_service, pdf_service
+│   │   └── utils/             # file_utils
+│   ├── uploads/                # stored original reports
+│   ├── generated/              # generated summary PDFs
+│   └── requirements.txt
+│
+├── frontend/
+│   └── src/
+│       ├── api/                # axiosClient.js
+│       ├── context/            # ThemeContext.jsx
+│       ├── components/         # ReportViewer, HighlightOverlay,
+│       │                       # ExplanationDrawer, UploadBox, etc.
+│       ├── pages/               # LandingPage, UploadPage, ReportViewerPage
+│       └── App.jsx
+│
+├── docs/screenshots/
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## Getting Started
-
-### 1. Backend
+## 🚀 Quick Start
 
 ```bash
+# Backend
 cd backend
-python -m venv venv
-source venv/bin/activate      # Windows: venv\Scripts\activate
+python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-
-cp .env.example .env
-# then edit .env and add your GEMINI_API_KEY
-# (get one free at https://aistudio.google.com/app/apikey)
-
+cp .env.example .env      # add your GEMINI_API_KEY
 uvicorn app.main:app --reload
-```
 
-The API will run at `http://localhost:8000`. Interactive docs (Swagger)
-are available at `http://localhost:8000/docs`.
-
-> **Note on EasyOCR:** the first time it runs, EasyOCR downloads its
-> detection/recognition models (~100MB) — this happens automatically but
-> requires an internet connection on first use.
-
-### 2. Frontend
-
-```bash
+# Frontend (new terminal)
 cd frontend
 npm install
-cp .env.example .env   # defaults to http://localhost:8000, adjust if needed
+cp .env.example .env
 npm run dev
 ```
 
-The app will run at `http://localhost:5173`.
+Open `http://localhost:5173`, click **Analyze Report**, and upload a lab report.
 
-### 3. Use it
+**Core API endpoints**
 
-1. Open `http://localhost:5173`
-2. Click **Analyze Report**, upload a PDF or image of a lab report
-3. Wait while it's OCR'd and analyzed
-4. Click any colored highlight on the report to see a plain-language explanation
-5. Download the AI summary as a PDF
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/upload` | Upload a PDF/JPG/PNG report |
+| POST | `/ocr/{report_id}` | Run OCR on the uploaded report |
+| POST | `/analyze/{report_id}` | Run Gemini analysis, extract entities |
+| GET | `/report/{report_id}` | Fetch report + entities |
+| POST | `/download/{report_id}` | Generate and download the summary PDF |
 
 ---
 
-## API Reference
+## 🛡 Safety & Responsible AI
 
-| Method | Endpoint              | Description |
-|--------|------------------------|--------------|
-| POST   | `/upload`               | Upload a PDF/JPG/PNG report |
-| POST   | `/ocr/{report_id}`      | Run OCR on the uploaded report |
-| POST   | `/analyze/{report_id}`  | Run Gemini analysis, store structured entities |
-| GET    | `/report/{report_id}`   | Fetch report + entities |
-| GET    | `/report/{report_id}/file`  | Stream the original file |
-| GET    | `/report/{report_id}/pages` | Page dimensions + OCR word boxes |
-| POST   | `/download/{report_id}` | Generate & download the AI summary PDF |
+ScriptSense is scoped to explanation only, enforced at the prompt level, not just in UI copy:
 
-## Color Coding
+- Never diagnoses a disease or condition
+- Never prescribes medicine, dosage, or treatment
+- Never predicts outcomes
+- Only describes whether a value is within, above, or below its reference range
+- Every response — UI, drawer, and PDF — includes the same disclaimer:
 
-| Color | Meaning |
-|-------|---------|
-| 🔴 Red    | Abnormal biomarker |
-| 🟢 Green  | Normal biomarker |
-| 🟠 Orange | Disease / condition |
-| 🟣 Purple | Medicine |
+> *"This information is for educational purposes only and does not replace professional medical advice."*
 
-## Safety Design
+---
 
-The Gemini prompt (see `backend/app/services/gemini_service.py`) explicitly
-instructs the model to act only as an educator: it must never diagnose,
-never prescribe, and must keep every explanation under 80 words with a
-standing educational disclaimer. This same disclaimer is surfaced in the
-UI drawer, the summary card, and the downloadable PDF.
+## 🔮 Future Scope
 
-## Environment Variables
+- Multi-language support for OCR and explanations
+- Report history and trend tracking across multiple uploads
+- Doctor-shareable report links
+- Mobile app (React Native)
+- RAG-grounded explanations using a curated medical knowledge base
 
-**backend/.env**
-```
-APP_ENV=development
-DEBUG=true
-FRONTEND_ORIGIN=http://localhost:5173
-DATABASE_URL=sqlite:///./scriptsense.db
-MAX_UPLOAD_MB=15
-GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
-```
+---
 
-**frontend/.env**
-```
-VITE_API_BASE_URL=http://localhost:8000
-```
+<div align="center">
 
-## License
+⭐ If this project is useful to you, consider starring the repo.
 
-Built for educational / competition purposes.
+</div>
+README.md
+Displaying README.md.None selected 
