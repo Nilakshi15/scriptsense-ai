@@ -31,7 +31,7 @@ ScriptSense never diagnoses or prescribes—it is designed solely to explain med
 🌐 **Live Demo:** Coming Soon *(Deployment in Progress)*
 
 🎥 **Demo Video:**  
-https://drive.google.com/drive/folders/1llQPYaxqZSNVtSvMnFNfCaiaGMqH0OxE?usp=sharing
+https://youtu.be/7Sx90n9jSaE
 
 ![ScriptSense Demo](docs/screenshots/demo.gif)
 
